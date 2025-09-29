@@ -50,7 +50,7 @@ export default async function UserPage({params}) {
       <div className="bg-blue-950 text-white min-h-screen flex items-center justify-center">
         <div className="text-center">
           <h1 className="text-4xl font-bold mb-4">Page Not Found</h1>
-          <p className="text-white/70">The page "{uri}" does not exist.</p>
+          <p className="text-white/70">The page &quot;{uri}&quot; does not exist.</p>
         </div>
       </div>
     );
