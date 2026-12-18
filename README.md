@@ -36,6 +36,7 @@ You need Node.js 18.18 or newer and Yarn.
    ```text
    MONGO_URI=
    NEXTAUTH_SECRET=
+   NEXTAUTH_URL=http://localhost:3000
    GOOGLE_CLIENT_ID=
    GOOGLE_CLIENT_SECRET=
    BUCKET_NAME=
@@ -43,7 +44,7 @@ You need Node.js 18.18 or newer and Yarn.
    S3_SECRET_ACCESS_KEY=
    ```
 
-   Configure Google OAuth with the callback URL `http://localhost:3000/api/auth/callback/google` for local development. Set the production callback URL in Google Cloud when deploying.
+   Configure Google OAuth with the callback URL `http://localhost:3000/api/auth/callback/google` for local development. In production, set `NEXTAUTH_URL` to your deployed domain and configure its Google OAuth callback URL in Google Cloud.
 
 3. Start the development server:
 
