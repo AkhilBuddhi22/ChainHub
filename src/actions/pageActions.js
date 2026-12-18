@@ -2,11 +2,28 @@
 import {authOptions} from "@/app/api/auth/[...nextauth]/route";
 import {Page} from "@/models/Page";
 import {User} from "@/models/User";
-import mongoose from "mongoose";
+import dbConnect from "@/libs/mongoose";
 import {getServerSession} from "next-auth";
 
+async function updateUserImage(session, imageUrl) {
+  const email = session?.user?.email;
+  if (!email || typeof imageUrl !== 'string' || !imageUrl) {
+    return false;
+  }
+
+  const result = await User.updateOne(
+    {email},
+    {
+      $set: {image: imageUrl},
+      $setOnInsert: {name: session.user.name || ''},
+    },
+    {upsert: true},
+  );
+  return result.matchedCount > 0 || result.upsertedCount > 0;
+}
+
 export async function savePageSettings(formData) {
-  mongoose.connect(process.env.MONGO_URI);
+  await dbConnect();
   const session = await getServerSession(authOptions);
   if (session) {
     const dataKeys = [
@@ -27,11 +44,8 @@ export async function savePageSettings(formData) {
     );
 
     if (formData.has('avatar')) {
-      const avatarLink = formData.get('avatar');
-      await User.updateOne(
-        {email: session.user?.email},
-        {image: avatarLink},
-      );
+      const saved = await updateUserImage(session, formData.get('avatar'));
+      if (!saved) return false;
     }
 
     return true;
@@ -40,8 +54,14 @@ export async function savePageSettings(formData) {
   return false;
 }
 
+export async function saveProfileImage(imageUrl) {
+  await dbConnect();
+  const session = await getServerSession(authOptions);
+  return updateUserImage(session, imageUrl);
+}
+
 export async function savePageButtons(formData) {
-  mongoose.connect(process.env.MONGO_URI);
+  await dbConnect();
   const session = await getServerSession(authOptions);
   if (session) {
     const buttonsValues = {};
@@ -59,7 +79,7 @@ export async function savePageButtons(formData) {
 }
 
 export async function savePageLinks(links) {
-  mongoose.connect(process.env.MONGO_URI);
+  await dbConnect();
   const session = await getServerSession(authOptions);
   if (session) {
     await Page.updateOne(

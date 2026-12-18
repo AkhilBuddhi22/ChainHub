@@ -9,40 +9,28 @@ import {usePathname} from "next/navigation";
 export default function AppSidebar() {
   const path = usePathname();
   return (
-    <nav className="inline-flex mx-auto flex-col text-center mt-8 gap-2 text-gray-500">
+    <nav aria-label="Workspace navigation" className="flex flex-col gap-1 text-sm font-medium text-slate-600">
       <Link
-        href={'/account'}
-        className={
-          "flex gap-4 p-2 "
-          + (path === '/account' ? 'text-blue-500' : '')
-        }>
-        <FontAwesomeIcon
-          fixedWidth={true}
-          icon={faFileLines}
-          className={'w-6 h-6'}
-        />
-        <span className="">My Page</span>
+        href="/account"
+        aria-current={path === '/account' ? 'page' : undefined}
+        className={"flex items-center gap-3 rounded-xl px-3 py-3 transition " + (path === '/account' ? 'bg-indigo-50 text-indigo-700' : 'hover:bg-slate-50 hover:text-slate-900')}>
+        <FontAwesomeIcon fixedWidth icon={faFileLines} className="h-4 w-4" />
+        <span>My page</span>
       </Link>
       <Link
-        href={'/analytics'}
-        className={
-          "flex gap-4 p-2 "
-          + (path === '/analytics' ? 'text-blue-500' : '')
-        }>
-        <FontAwesomeIcon
-          fixedWidth={true}
-          icon={faChartLine}
-          className={'w-6 h-6'}
-        />
-        <span className="">Analytics</span>
+        href="/analytics"
+        aria-current={path === '/analytics' ? 'page' : undefined}
+        className={"flex items-center gap-3 rounded-xl px-3 py-3 transition " + (path === '/analytics' ? 'bg-indigo-50 text-indigo-700' : 'hover:bg-slate-50 hover:text-slate-900')}>
+        <FontAwesomeIcon fixedWidth icon={faChartLine} className="h-4 w-4" />
+        <span>Analytics</span>
       </Link>
       <LogoutButton
-        iconLeft={true}
-        className={'flex gap-4 items-center text-gray-500 p-2'}
-        iconClasses={'w-6 h-6'}
+        iconLeft
+        className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-medium text-slate-600 transition hover:bg-rose-50 hover:text-rose-700"
+        iconClasses="h-4 w-4"
       />
-      <Link href={'/'} className="flex items-center gap-2 text-xs text-gray-500 border-t pt-4">
-        <FontAwesomeIcon icon={faArrowLeft} className={'w-3 h-3'} />
+      <Link href="/" className="mt-4 flex items-center gap-3 rounded-xl border-t border-slate-200 px-3 pt-5 text-xs font-medium text-slate-500 transition hover:text-indigo-700">
+        <FontAwesomeIcon icon={faArrowLeft} className="h-3 w-3" />
         <span>Back to website</span>
       </Link>
     </nav>

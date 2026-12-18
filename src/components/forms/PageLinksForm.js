@@ -41,15 +41,12 @@ export default function PageLinksForm({page,user}) {
     });
   }
   function handleLinkChange(keyOfLinkToChange, prop, ev) {
-    setLinks(prev => {
-      const newLinks = [...prev];
-      newLinks.forEach((link) => {
-        if (link.key === keyOfLinkToChange) {
-          link[prop] = ev.target.value;
-        }
-      });
-      return [...prev];
-    })
+    const value = ev.target.value;
+    setLinks(prev => prev.map(link => (
+      link.key === keyOfLinkToChange
+        ? {...link, [prop]: value}
+        : link
+    )));
   }
   function removeLink(linkKeyToRemove) {
     setLinks(prevLinks =>
@@ -58,81 +55,86 @@ export default function PageLinksForm({page,user}) {
   }
   return (
     <SectionBox>
-      <form action={save}>
-        <h2 className="text-2xl font-bold mb-4">Links</h2>
+      <form action={save} className="space-y-5">
+        <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 className="text-xl font-bold text-slate-950">Links</h2>
+            <p className="mt-1 text-sm text-slate-500">Add the destinations you want people to visit.</p>
+          </div>
         <button
           onClick={addNewLink}
           type="button"
-          className="text-blue-500 text-lg flex gap-2 items-center cursor-pointer">
-          <FontAwesomeIcon className="bg-blue-500 text-white p-1 rounded-full aspect-square" icon={faPlus} />
-          <span>Add new</span>
+          className="inline-flex items-center justify-center gap-2 self-start rounded-xl border border-indigo-100 bg-indigo-50 px-4 py-2.5 text-sm font-semibold text-indigo-700 transition hover:bg-indigo-100 sm:self-auto">
+          <FontAwesomeIcon className="rounded-full bg-indigo-600 p-1 text-white" icon={faPlus} />
+          <span>Add a link</span>
         </button>
-        <div className="">
+        </header>
+        <div className="space-y-4">
           <ReactSortable
             handle={'.handle'}
             list={links} setList={setLinks}>
             {links.map(l => (
-              <div key={l.key} className="mt-8 md:flex gap-6 items-center">
-                <div className="handle">
-                  <FontAwesomeIcon
-                    className="text-gray-500 mr-2 cursor-ns-resize"
-                    icon={faGripLines} />
-                </div>
+              <div key={l.key} className="grid gap-5 rounded-2xl border border-slate-200 bg-slate-50/80 p-4 sm:p-5 md:grid-cols-[150px_1fr] md:items-center">
                 <div className="text-center">
-                  <div className="bg-gray-300 inline-block relative aspect-square overflow-hidden w-16 h-16 inline-flex justify-center items-center">
-                    {l.icon && (
+                  <div className="mb-3 flex items-center justify-center gap-2 text-xs font-medium text-slate-400">
+                  <FontAwesomeIcon
+                    className="handle cursor-ns-resize"
+                    icon={faGripLines} />
+                    Drag to reorder
+                  </div>
+                  <div className="mx-auto flex h-16 w-16 items-center justify-center overflow-hidden rounded-2xl border border-slate-200 bg-white text-indigo-600 shadow-sm">
+                    {l.icon ? (
                       <Image
-                        className="w-full h-full object-cover"
+                        className="h-full w-full object-cover"
                         src={l.icon}
-                        alt={'icon'}
+                        alt="Link icon"
                         width={64} height={64} />
-                    )}
-                    {!l.icon && (
-                      <FontAwesomeIcon size="xl" icon={faLink} />
+                    ) : (
+                      <FontAwesomeIcon size="xl" icon={faLink} className="" />
                     )}
                   </div>
-                  <div>
-                    <input
-                      onChange={ev => handleUpload(ev,l.key)}
-                      id={'icon'+l.key}
-                      type="file"
-                      className="hidden"/>
-                    <label htmlFor={'icon'+l.key} className="border mt-2 p-2 flex items-center gap-1 text-gray-600 cursor-pointer mb-2 justify-center">
-                      <FontAwesomeIcon icon={faCloudArrowUp} />
-                      <span>Change icon</span>
-                    </label>
-                    <button
-                      onClick={() => removeLink(l.key)}
-                      type="button" className="w-full bg-gray-300 py-2 px-3 mb-2 h-full flex gap-2 items-center justify-center">
-                      <FontAwesomeIcon icon={faTrash} />
-                      <span>Remove this link</span>
-                    </button>
-                  </div>
+                  <input
+                    onChange={ev => handleUpload(ev,l.key)}
+                    id={'icon'+l.key}
+                    type="file"
+                    accept="image/*"
+                    className="hidden"/>
+                  <label htmlFor={'icon'+l.key} className="mt-3 inline-flex cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600 transition hover:border-indigo-200 hover:text-indigo-700">
+                    <FontAwesomeIcon icon={faCloudArrowUp} className="" />
+                    <span>Upload icon</span>
+                  </label>
                 </div>
-                <div className="grow">
-                  <label className="input-label">Title:</label>
+                <div className="min-w-0">
+                  <label className="input-label">Link title</label>
                   <input
                     value={l.title}
                     onChange={ev => handleLinkChange(l.key, 'title', ev)}
-                    type="text" placeholder="title"/>
-                  <label className="input-label">Subtitle:</label>
+                    type="text" placeholder="e.g. My portfolio"/>
+                  <label className="input-label">Description</label>
                   <input
                     value={l.subtitle}
                     onChange={ev => handleLinkChange(l.key, 'subtitle', ev)}
-                    type="text" placeholder="subtitle (optional)"/>
-                  <label className="input-label">URL:</label>
+                    type="text" placeholder="A short note about this link"/>
+                  <label className="input-label">Destination URL</label>
                   <input
                     value={l.url}
                     onChange={ev => handleLinkChange(l.key, 'url', ev)}
-                    type="text" placeholder="url"/>
+                    type="text" placeholder="https://example.com"/>
+                  <button
+                    onClick={() => removeLink(l.key)}
+                    type="button"
+                    className="inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-rose-600 transition hover:bg-rose-50">
+                    <FontAwesomeIcon icon={faTrash} className="" />
+                    Remove link
+                  </button>
                 </div>
               </div>
             ))}
           </ReactSortable>
         </div>
-        <div className="border-t pt-4 mt-4">
+        <div className="border-t border-slate-200 pt-5">
           <SubmitButton className="max-w-xs mx-auto">
-            <FontAwesomeIcon icon={faSave} />
+            <FontAwesomeIcon icon={faSave} className="" />
             <span>Save</span>
           </SubmitButton>
         </div>

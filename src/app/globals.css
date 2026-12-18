@@ -2,38 +2,48 @@
 @tailwind components;
 @tailwind utilities;
 
-body{
-    @apply bg-gray-100;
+body {
+  @apply bg-slate-50 text-slate-900 antialiased;
 }
 
-input[type="text"], textarea{
-    @apply bg-gray-100 w-full block py-2 px-2 mb-2;
-}
-label.input-label{
-    @apply uppercase text-gray-400 text-xs mb-2 font-semibold;
+::selection {
+  @apply bg-indigo-100 text-indigo-900;
 }
 
-.radio-togglers{
-    @apply p-1 bg-gray-200 inline-flex cursor-pointer;
-}
-.radio-togglers div{
-    @apply p-2 px-4 text-gray-500 block flex items-center gap-2 cursor-pointer;
-}
-.radio-togglers input[type="radio"]{
-    @apply hidden;
-}
-.radio-togglers input[type="radio"]:checked + div{
-    @apply bg-white text-blue-600;
+input[type="text"],
+input[type="email"],
+textarea {
+  @apply block w-full rounded-xl border border-slate-200 bg-white px-4 py-3 mb-4 text-slate-800 shadow-sm transition placeholder:text-slate-400 focus:border-indigo-400 focus:outline-none focus:ring-4 focus:ring-indigo-100;
 }
 
-.sortable-ghost{
-    opacity: .2;
+label.input-label {
+  @apply mb-2 block text-xs font-semibold uppercase tracking-wide text-slate-500;
 }
 
-
-input#navCb:checked ~ aside{
-    left:0;
+.radio-togglers {
+  @apply inline-flex cursor-pointer gap-1 rounded-xl border border-white/60 bg-slate-100 p-1 shadow-sm;
 }
-input#navCb:checked ~ .backdrop{
-    display: block;
+
+.radio-togglers div {
+  @apply flex cursor-pointer items-center gap-2 rounded-lg px-4 py-2 text-slate-500 transition;
+}
+
+.radio-togglers input[type="radio"] {
+  @apply hidden;
+}
+
+.radio-togglers input[type="radio"]:checked + div {
+  @apply bg-white text-indigo-700 shadow-sm;
+}
+
+.sortable-ghost {
+  opacity: .2;
+}
+
+input#navCb:checked ~ aside {
+  left: 0;
+}
+
+input#navCb:checked ~ .backdrop {
+  display: block;
 }

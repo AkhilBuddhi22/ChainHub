@@ -13,7 +13,7 @@ export default function RadioTogglers({options,defaultValue,onChange}) {
             defaultChecked={defaultValue === option.value}
             value={option.value}/>
           <div>
-            <FontAwesomeIcon icon={option.icon} />
+            <FontAwesomeIcon icon={option.icon} className="" />
             <span>{option.label}</span>
           </div>
         </label>

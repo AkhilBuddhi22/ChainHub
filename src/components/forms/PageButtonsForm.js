@@ -20,7 +20,7 @@ import toast from "react-hot-toast";
 export const allButtons = [
   {key: 'email', 'label': 'e-mail', icon: faEnvelope, placeholder: 'test@example.com'},
   {key: 'mobile', 'label': 'mobile', icon: faMobile, placeholder: '+46 123 123 123'},
-  {key: 'instagram', 'label': 'instagram', icon: faInstagram, placeholder: 'https://facebook.com/profile/...'},
+  {key: 'instagram', 'label': 'instagram', icon: faInstagram, placeholder: 'https://instagram.com/profile/...'},
   {key: 'facebook', 'label': 'facebook', icon: faFacebook},
   {key: 'discord', 'label': 'discord', icon: faDiscord},
   {key: 'tiktok', 'label': 'tiktok', icon: faTiktok},
@@ -36,9 +36,9 @@ function upperFirst(str) {
 
 export default function PageButtonsForm({user,page}) {
 
-  const pageSavedButtonsKeys = Object.keys(page.buttons);
+  const pageSavedButtonsKeys = Object.keys(page?.buttons || {});
   const pageSavedButtonsInfo = pageSavedButtonsKeys
-    .map(k => allButtons.find(b => b.key === k));
+    .map(k => allButtons.find(b => b.key === k)).filter(Boolean);
   const [activeButtons, setActiveButtons] = useState(pageSavedButtonsInfo);
 
   function addButtonToProfile(button) {
@@ -63,55 +63,63 @@ export default function PageButtonsForm({user,page}) {
 
   return (
     <SectionBox>
-      <form action={saveButtons}>
-        <h2 className="text-2xl font-bold mb-4">Buttons</h2>
+      <form action={saveButtons} className="space-y-5">
+        <header>
+          <h2 className="text-xl font-bold text-slate-950">Contact buttons</h2>
+          <p className="mt-1 text-sm text-slate-500">Choose the ways people can reach or follow you.</p>
+        </header>
         <ReactSortable
           handle=".handle"
           list={activeButtons}
           setList={setActiveButtons}>
           {activeButtons.map(b => (
-            <div key={b.key} className="mb-4 md:flex items-center">
-              <div className="w-56 flex h-full text-gray-700 p-2 gap-2 items-center">
+            <div key={b.key} className="mb-3 grid gap-3 rounded-xl border border-slate-200 bg-slate-50/80 p-3 sm:grid-cols-[190px_1fr] sm:items-center">
+              <div className="flex items-center gap-2 text-sm font-semibold text-slate-700">
                 <FontAwesomeIcon
                   icon={faGripLines}
-                  className="cursor-pointer text-gray-400 handle p-2" />
-                <FontAwesomeIcon icon={b.icon} />
-                <span>{upperFirst(b.label)}:</span>
+                  className="handle cursor-pointer p-2 text-slate-400" />
+                <FontAwesomeIcon icon={b.icon} className="text-indigo-600" />
+                <span>{upperFirst(b.label)}</span>
               </div>
-              <div className="grow flex">
+              <div className="flex min-w-0 gap-2">
                 <input
+                  className="!mb-0"
                   placeholder={b.placeholder}
                   name={b.key}
-                  defaultValue={page.buttons[b.key]}
-                  type="text" style={{marginBottom:'0'}} />
+                  defaultValue={page.buttons?.[b.key]}
+                  type="text" />
                 <button
                   onClick={() => removeButton(b)}
                   type="button"
-                  className="py-2 px-4  bg-gray-300 cursor-pointer">
-                  <FontAwesomeIcon icon={faTrash} />
+                  aria-label={"Remove " + b.label + " button"}
+                  className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-rose-100 bg-white text-rose-500 transition hover:bg-rose-50">
+                  <FontAwesomeIcon icon={faTrash} className="" />
                 </button>
               </div>
             </div>
           ))}
         </ReactSortable>
-        <div className="flex flex-wrap gap-2 mt-4 border-y py-4">
+        <div className="border-y border-slate-200 py-5">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-slate-500">Add a contact option</p>
+          <div className="flex flex-wrap gap-2">
           {availableButtons.map(b => (
             <button
               key={b.key}
               type="button"
               onClick={() => addButtonToProfile(b)}
-              className="flex items-center gap-1 p-2 bg-gray-200">
-              <FontAwesomeIcon icon={b.icon} />
-              <span className="">
+              className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-600 transition hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700">
+              <FontAwesomeIcon icon={b.icon} className="" />
+              <span>
                 {upperFirst(b.label)}
               </span>
-              <FontAwesomeIcon icon={faPlus} />
+              <FontAwesomeIcon icon={faPlus} className="text-xs" />
             </button>
           ))}
+          </div>
         </div>
-        <div className="max-w-xs mx-auto mt-8">
+        <div className="max-w-xs">
           <SubmitButton>
-            <FontAwesomeIcon icon={faSave} />
+            <FontAwesomeIcon icon={faSave} className="" />
             <span>Save</span>
           </SubmitButton>
         </div>

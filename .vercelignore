@@ -1,0 +1,8 @@
+.env
+.env.*
+.aws/
+.codex/
+.agents/
+*.pem
+DEPLOYMENT_GUIDE.md
+docs/
